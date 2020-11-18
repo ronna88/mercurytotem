@@ -2,10 +2,14 @@ package br.com.suxberger.mercury.infrastructure.web.controller;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -17,6 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import br.com.suxberger.mercury.domain.leitura.Leitura;
 import br.com.suxberger.mercury.domain.leitura.LeituraRepository;
+import br.com.suxberger.mercury.domain.pessoa.Pessoa;
 
 
 @RestController
@@ -33,6 +38,13 @@ public class LeituraController {
 		
 		return appUserRepository.save(appUser);
 	}*/
+	
+	@RequestMapping(value="/api/leituras/", method = RequestMethod.POST)
+	public void saveLeitura(@RequestBody Leitura leitura) {
+		leituraRepository.save(leitura);
+
+	}
+	
 	
 	@RequestMapping(value="/api/leituras/search/findAllHoje", method = RequestMethod.GET)
 	public List<Leitura> Get(@RequestParam("inicio") String inicio, @RequestParam("fim") String fim){

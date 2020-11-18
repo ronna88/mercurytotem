@@ -27,7 +27,7 @@ public class MercuryBackendApplication implements RepositoryRestConfigurer   {
 
 	@Override
 	public void configureRepositoryRestConfiguration(RepositoryRestConfiguration config) {
-	   // config.exposeIdsFor(Leitura.class, Pessoa.class);
+	    config.exposeIdsFor(Leitura.class, Pessoa.class);
 	}
 	
 	@Override

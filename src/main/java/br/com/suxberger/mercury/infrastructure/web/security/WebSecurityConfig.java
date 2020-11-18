@@ -3,6 +3,7 @@ package br.com.suxberger.mercury.infrastructure.web.security;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -22,7 +23,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter implements W
 			.httpBasic()
 		.and()
 			.authorizeRequests()
-				.antMatchers("/h2-console/**").permitAll()
+				.antMatchers(HttpMethod.POST, "/api/leituras/").permitAll()
 				.anyRequest().authenticated()
 		.and()
 			.addFilter(new JWTAuthenticationFilter(authenticationManager()))
