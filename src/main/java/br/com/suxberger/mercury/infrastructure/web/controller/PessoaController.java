@@ -37,4 +37,9 @@ public class PessoaController {
 		return (List<Pessoa>) pessoaRepository.findByNome(nome);
 	}
 	
+	@RequestMapping(value="/api/pessoas/search/findByCartao", method = RequestMethod.GET)
+	public Pessoa GetByCartao(@RequestParam("cartao") String cartao){
+		return pessoaRepository.findByCartao(cartao);
+	}
+	
 }

@@ -15,7 +15,7 @@ public interface PessoaRepository extends PagingAndSortingRepository<Pessoa, Int
 	
 	Pessoa findByMatricula(String matricula);
 	
-	@Query(value="SELECT * FROM PESSOA WHERE UPPER(NOME) LIKE %:nome%", nativeQuery = true)
+	@Query(value="SELECT * FROM pessoa WHERE UPPER(nome) LIKE %:nome%", nativeQuery = true)
 	List<Pessoa> findByNome(@Param("nome") String nome);
 	
 	Pessoa findByCartao(String cartao);

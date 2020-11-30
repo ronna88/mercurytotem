@@ -24,6 +24,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter implements W
 		.and()
 			.authorizeRequests()
 				.antMatchers(HttpMethod.POST, "/api/leituras/").permitAll()
+				.antMatchers(HttpMethod.GET, "/api/pessoas/search/findByCartao").permitAll()
 				.anyRequest().authenticated()
 		.and()
 			.addFilter(new JWTAuthenticationFilter(authenticationManager()))
@@ -43,4 +44,5 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter implements W
 		
 		logger.info("CORS setup... OK!");
 	}
+	
 }

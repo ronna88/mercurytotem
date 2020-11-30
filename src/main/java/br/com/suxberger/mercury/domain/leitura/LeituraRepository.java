@@ -19,14 +19,14 @@ public interface LeituraRepository extends PagingAndSortingRepository<Leitura, I
 	
 	List<Leitura> findByDateTime(@Param("data") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime data);
 	
-	@Query(value = "SELECT * FROM LEITURA WHERE (DATE_TIME BETWEEN :inicio AND :fim) AND PESSOA_ID = :id", nativeQuery = true)
+	@Query(value = "SELECT * FROM leitura WHERE (date_time BETWEEN :inicio AND :fim) AND pessoa_id = :id", nativeQuery = true)
 	List<Leitura> findByDates(@Param("inicio") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime inicio,
 			@Param("fim") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime fim,
 			@Param("id") Integer id);
 	
 	//@Query(value = "SELECT LEITURA.DATA_HORA, LEITURA.TEMPERATURA, PESSOA.NOME FROM LEITURA "     where temperature > 37.3
 	//		+ "JOIN PESSOA ON PESSOA.ID = LEITURA.PESSOA_ID WHERE (LEITURA.DATA_HORA BETWEEN :inicio AND :fim)", nativeQuery = true)
-	@Query(value = "SELECT * FROM LEITURA JOIN PESSOA ON PESSOA.ID = LEITURA.PESSOA_ID  WHERE (DATE_TIME BETWEEN :inicio AND :fim)", nativeQuery = true)
+	@Query(value = "SELECT * FROM leitura JOIN pessoa ON pessoa.ID = leitura.PESSOA_ID  WHERE (date_time BETWEEN :inicio AND :fim)", nativeQuery = true)
 	List<Leitura> findAllHoje(@Param("inicio") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime inicio,
 			@Param("fim") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime fim);
 	
@@ -34,11 +34,11 @@ public interface LeituraRepository extends PagingAndSortingRepository<Leitura, I
 	List<Leitura> findTotalPessoas(@Param("inicio") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime inicio,
 			@Param("fim") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime fim);
 	
-	@Query(value = "SELECT * FROM LEITURA JOIN PESSOA ON PESSOA.ID = LEITURA.PESSOA_ID  WHERE ( (DATE_TIME BETWEEN :inicio AND :fim) AND (temperature >= 37.3) )", nativeQuery = true)
+	@Query(value = "SELECT * FROM leitura JOIN pessoa ON pessoa.ID = leitura.pessoa_id  WHERE ( (date_time BETWEEN :inicio AND :fim) AND (temperature >= 37.3) )", nativeQuery = true)
 	List<Leitura> findAllHojeFever(@Param("inicio") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime inicio,
 			@Param("fim") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime fim);
 	
-	@Query(value = "SELECT * FROM LEITURA JOIN PESSOA ON PESSOA.ID = LEITURA.PESSOA_ID  WHERE( (DATE_TIME BETWEEN :inicio AND :fim) AND (temperature < 37.3) )" , nativeQuery = true)
+	@Query(value = "SELECT * FROM leitura JOIN pessoa ON pessoa.ID = leitura.pessoa_id  WHERE( (date_time BETWEEN :inicio AND :fim) AND (temperature < 37.3) )" , nativeQuery = true)
 	List<Leitura> findAllHojeNormal(@Param("inicio") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime inicio,
 			@Param("fim") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime fim);
 }

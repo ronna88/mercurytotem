@@ -31,16 +31,10 @@ public class LeituraController {
 	@Autowired
 	private LeituraRepository leituraRepository;
 	
-	/*@RequestMapping(value="/api/leituras", method = RequestMethod.POST)
-	public AppUser createAppUser(@RequestBody AppUser appUser) {
-		PasswordEncoder encoder = PasswordEncoderFactories.createDelegatingPasswordEncoder();
-		appUser.setPassword(encoder.encode(appUser.getPassword()));
-		
-		return appUserRepository.save(appUser);
-	}*/
-	
+
 	@RequestMapping(value="/api/leituras/", method = RequestMethod.POST)
 	public void saveLeitura(@RequestBody Leitura leitura) {
+		
 		leituraRepository.save(leitura);
 
 	}
@@ -50,6 +44,7 @@ public class LeituraController {
 	public List<Leitura> Get(@RequestParam("inicio") String inicio, @RequestParam("fim") String fim){
 		LocalDateTime i = LocalDateTime.parse(inicio);
 		LocalDateTime f = LocalDateTime.parse(fim);
+		
 		return (List<Leitura>) leituraRepository.findAllHoje(i, f);
 	}
 	
