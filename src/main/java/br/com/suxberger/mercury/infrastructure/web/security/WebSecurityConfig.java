@@ -23,7 +23,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter implements W
 			.httpBasic()
 		.and()
 			.authorizeRequests()
-				.antMatchers(HttpMethod.POST, "/api/leituras/").permitAll()
+				.antMatchers(HttpMethod.POST, "/api/leituras").permitAll()
 				.antMatchers(HttpMethod.GET, "/api/pessoas/search/findByCartao").permitAll()
 				.anyRequest().authenticated()
 		.and()
@@ -37,9 +37,9 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter implements W
 	
 	@Override
 	public void addCorsMappings(CorsRegistry registry) {
-		registry.addMapping("/login")
+		registry.addMapping("*")
 			.allowedOrigins("*")
-			.allowedMethods("POST")
+			.allowedMethods("POST","GET","PUT", "DELETE")
 			.exposedHeaders(SecurityConstants.AUTHORIZATION_HEADER);
 		
 		logger.info("CORS setup... OK!");

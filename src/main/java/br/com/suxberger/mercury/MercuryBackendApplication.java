@@ -7,7 +7,6 @@ import org.springframework.data.rest.core.event.ValidatingRepositoryEventListene
 import org.springframework.data.rest.webmvc.config.RepositoryRestConfigurer;
 import org.springframework.validation.Validator;
 import org.springframework.validation.beanvalidation.LocalValidatorFactoryBean;
-import org.springframework.web.servlet.config.annotation.CorsRegistry;
 
 import br.com.suxberger.mercury.domain.leitura.Leitura;
 import br.com.suxberger.mercury.domain.pessoa.Pessoa;
@@ -17,7 +16,7 @@ import br.com.suxberger.mercury.domain.pessoa.Pessoa;
 public class MercuryBackendApplication implements RepositoryRestConfigurer   {
 
 	public static void main(String[] args) {
-		SpringApplication.run(MercuryBackendApplication.class, args);
+		SpringApplication.run(MercuryBackendApplication.class, args);		
 	}
 	
 	public Validator validator() {

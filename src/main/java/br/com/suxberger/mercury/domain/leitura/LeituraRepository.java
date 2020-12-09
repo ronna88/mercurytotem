@@ -24,9 +24,8 @@ public interface LeituraRepository extends PagingAndSortingRepository<Leitura, I
 			@Param("fim") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime fim,
 			@Param("id") Integer id);
 	
-	//@Query(value = "SELECT LEITURA.DATA_HORA, LEITURA.TEMPERATURA, PESSOA.NOME FROM LEITURA "     where temperature > 37.3
-	//		+ "JOIN PESSOA ON PESSOA.ID = LEITURA.PESSOA_ID WHERE (LEITURA.DATA_HORA BETWEEN :inicio AND :fim)", nativeQuery = true)
-	@Query(value = "SELECT * FROM leitura JOIN pessoa ON pessoa.ID = leitura.PESSOA_ID  WHERE (date_time BETWEEN :inicio AND :fim)", nativeQuery = true)
+	//@Query(value = "SELECT * FROM leitura JOIN pessoa ON pessoa.ID = leitura.PESSOA_ID  WHERE (date_time BETWEEN :inicio AND :fim)", nativeQuery = true)
+	@Query(value = "SELECT p FROM Leitura l JOIN l.pessoa p WHERE (l.dateTime BETWEEN :inicio AND :fim)")
 	List<Leitura> findAllHoje(@Param("inicio") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime inicio,
 			@Param("fim") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime fim);
 	
